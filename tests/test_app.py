@@ -7,15 +7,18 @@ client = TestClient(app)
 
 
 def test_unregister_participant_from_activity():
-    original_participants = activities["Chess Club"]["participants"][:]
+    # Arrange
+    activity_name = "Chess Club"
+    email = "michael@mergington.edu"
+    original_participants = activities[activity_name]["participants"][:]
 
     try:
-        response = client.delete(
-            "/activities/Chess%20Club/signup?email=michael@mergington.edu"
-        )
+        # Act
+        response = client.delete(f"/activities/{activity_name}/signup?email={email}")
 
+        # Assert
         assert response.status_code == 200
-        assert "michael@mergington.edu" not in activities["Chess Club"]["participants"]
+        assert email not in activities[activity_name]["participants"]
         assert response.json()["message"].startswith("Unregistered")
     finally:
-        activities["Chess Club"]["participants"] = original_participants
+        activities[activity_name]["participants"] = original_participants
